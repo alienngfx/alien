@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alien's Portfolio | Neural Link</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Share+Tech+Mono&display=swap');
+
+        :root {
+            --ytv-purple: #7b2cbf;
+            --ytv-green: #39ff14;
+            --ytv-yellow: #ffea00;
+            --ytv-bg: #fcc200;
+            --alien-font: 'Orbitron', sans-serif;
+            --tech-font: 'Share Tech Mono', monospace;
+        }
+
+        body {
+            background-color: #0d001a;
+            background-image: 
+                linear-gradient(rgba(57, 255, 20, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(57, 255, 20, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #fff;
+            font-family: var(--alien-font);
+            overflow: hidden;
+        }
+
+        /* --- SPLASH SCREEN STYLES --- */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0d001a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease-out;
+        }
+
+        .enter-btn {
+            font-family: var(--tech-font);
+            font-size: 2.5rem;
+            color: var(--ytv-green);
+            background: none;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            text-shadow: 0 0 15px var(--ytv-green);
+            animation: glitch-btn 1s infinite;
+        }
+
+        @keyframes glitch-btn {
+            0%, 100% { transform: translate(0); text-shadow: 0 0 15px var(--ytv-green); }
+            20% { transform: translate(-2px, 2px); text-shadow: 2px 0 var(--ytv-purple); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); text-shadow: -2px 0 var(--ytv-purple); }
+        }
+
+        #alien-console {
+            width: 95vw;
+            height: 90vh;
+            background-color: var(--ytv-bg);
+            border: 12px solid #3c096c;
+            border-radius: 60px;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            box-shadow: inset 0 0 100px rgba(0,0,0,0.6), 0 0 40px rgba(123, 44, 191, 0.4);
+            position: relative;
+            opacity: 0;
+            transition: opacity 1.2s ease-in;
+        }
+
+        header {
+            height: 110px; 
+            background: linear-gradient(90deg, #3c096c, #7b2cbf, #3c096c);
+            border-radius: 40px 40px 10px 10px;
+            border-bottom: 8px solid var(--ytv-green);
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            position: relative;
+        }
+
+        .system-status {
+            color: var(--ytv-green);
+            font-family: var(--tech-font);
+            text-shadow: 0 0 10px var(--ytv-green);
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        a.system-status:hover {
+            text-shadow: 0 0 20px var(--ytv-green), 0 0 30px var(--ytv-green);
+            transform: scale(1.05);
+        }
+
+        .glitch-title {
+            font-family: var(--alien-font);
+            font-size: 2.8rem;
+            font-weight: 900;
+            position: relative;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 0.05em 0 0 var(--ytv-purple), -0.05em -0.025em 0 var(--ytv-green);
+            animation: glitch 725ms infinite;
+        }
+
+        @keyframes glitch {
+            0% { text-shadow: 0.05em 0 0 var(--ytv-purple), -0.05em -0.025em 0 var(--ytv-green); }
+            14% { text-shadow: 0.05em 0 0 var(--ytv-purple), -0.05em -0.025em 0 var(--ytv-green); }
+            15% { text-shadow: -0.05em -0.025em 0 var(--ytv-purple), 0.025em 0.025em 0 var(--ytv-green); }
+            49% { text-shadow: -0.05em -0.025em 0 var(--ytv-purple), 0.025em 0.025em 0 var(--ytv-green); }
+            50% { text-shadow: 0.025em 0.05em 0 var(--ytv-purple), 0.05em 0 0 var(--ytv-green); }
+            99% { text-shadow: 0.025em 0.05em 0 var(--ytv-purple), 0.05em 0 0 var(--ytv-green); }
+            100% { text-shadow: -0.025em 0 0 var(--ytv-purple), -0.025em -0.025em 0 var(--ytv-green); }
+        }
+
+        .interface-grid {
+            display: grid;
+            grid-template-columns: 180px 1fr 180px;
+            gap: 20px;
+            flex-grow: 1;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .scroll-strip {
+            background: #1a1a1a;
+            border: 5px solid var(--ytv-purple);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .strip-content {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 10px;
+        }
+
+        .strip-content img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+            border: 2px solid var(--ytv-green);
+            border-radius: 10px;
+            opacity: 0.6;
+        }
+
+        @keyframes scrollUp { 0% { transform: translateY(0); } 100% { transform: translateY(-50%); } }
+        @keyframes scrollDown { 0% { transform: translateY(-50%); } 100% { transform: translateY(0); } }
+
+        .strip-up { animation: scrollUp 25s linear infinite; }
+        .strip-down { animation: scrollDown 25s linear infinite; }
+
+        .feed-container {
+            background: #000;
+            border: 10px solid var(--ytv-purple);
+            border-radius: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: inset 0 0 50px #39ff1422;
+        }
+
+        #main-display {
+            width: 85%;
+            height: 65%;
+            background: #0a0a0a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: crosshair;
+            position: relative;
+            border: 4px solid var(--ytv-green);
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.2);
+        }
+
+        #main-display img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; 
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.5s ease;
+            opacity: 1;
+        }
+
+        #main-display:hover img {
+            transform: scale(1.1);
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 80px;
+            margin-top: 30px;
+        }
+
+        .pixel-arrow {
+            width: 64px;
+            height: 64px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            image-rendering: pixelated;
+            transition: transform 0.2s, filter 0.2s;
+        }
+
+        .pixel-arrow:hover {
+            filter: drop-shadow(0 0 8px var(--ytv-green)) brightness(1.2);
+            transform: scale(1.1);
+        }
+
+        /* --- STYLIZED FOOTER & SLIDER --- */
+        footer {
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            color: #3c096c;
+            font-weight: 900;
+            font-family: var(--tech-font);
+        }
+
+        .volume-icon {
+            width: 24px;
+            height: 24px;
+            fill: #3c096c;
+            filter: drop-shadow(0 0 2px var(--ytv-green));
+        }
+
+        #volume-control {
+            -webkit-appearance: none;
+            width: 160px;
+            height: 6px;
+            background: #3c096c;
+            border-radius: 5px;
+            outline: none;
+            border: 1px solid var(--ytv-green);
+        }
+
+        #volume-control::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: var(--ytv-green);
+            cursor: pointer;
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--ytv-green);
+        }
+
+        #volume-control::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            background: var(--ytv-green);
+            cursor: pointer;
+            border-radius: 50%;
+            border: none;
+            box-shadow: 0 0 10px var(--ytv-green);
+        }
+
+    </style>
+</head>
+<body>
+
+<audio id="bg-music" loop>
+    <source src="The Grand Affair.mp3" type="audio/mpeg">
+</audio>
+
+<div id="splash-screen">
+    <button class="enter-btn" onclick="initGalaxy()">[ Enter Galaxy ]</button>
+</div>
+
+<div id="alien-console">
+    <header>
+        <div class="system-status">SYSTEM: OPERATIONAL</div>
+        <div class="glitch-title">Alien's Portfolio</div>
+        <a href="https://discordapp.com/users/1197647902424699010" target="_blank" class="system-status">DISCORD: alienisgrinding</a>
+    </header>
+
+    <div class="interface-grid">
+        <div class="scroll-strip">
+            <div class="strip-content strip-up" id="left-strip"></div>
+        </div>
+
+        <div class="feed-container">
+            <div style="color: var(--ytv-green); margin-bottom: 12px; font-family: var(--tech-font); font-size: 1.4rem; letter-spacing: 2px;">
+                { Alien's Galaxy }
+            </div>
+            
+            <div id="main-display" onmouseenter="playBlip()">
+                <img id="active-gfx" src="Art 1.jpg" alt="Active Feed">
+            </div>
+            
+            <div class="nav-controls">
+                <button class="pixel-arrow" onclick="changeGFX(-1)">
+                    <svg viewBox="0 0 24 24" width="64" height="64" fill="var(--ytv-green)">
+                        <path d="M12 2h-2v2H8v2H6v2H4v2H2v4h2v2h2v2h2v2h2v2h2v-4h-2v-2H8v-2H6v-4h2V8h2V6h2V2z"/>
+                    </svg>
+                </button>
+
+                <button class="pixel-arrow" onclick="changeGFX(1)">
+                    <svg viewBox="0 0 24 24" width="64" height="64" fill="var(--ytv-green)">
+                        <path d="M12 2h2v2h2v2h2v2h2v2h2v4h-2v2h-2v2h-2v2h-2v2h-2v-4h2v-2h2v-2h2v-4h-2V8h-2V6h-2V2z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="scroll-strip">
+            <div class="strip-content strip-down" id="right-strip"></div>
+        </div>
+    </div>
+
+    <footer>
+        <svg class="volume-icon" viewBox="0 0 24 24">
+            <path d="M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.85 14,18.71V20.77C18.01,19.86 21,16.28 21,12C21,7.72 18.01,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16.02C15.5,15.29 16.5,13.77 16.5,12M3,9V15H7L12,20V4L7,9H3Z"/>
+        </svg>
+        <input type="range" id="volume-control" min="0" max="1" step="0.01" value="1">
+    </footer>
+</div>
+
+<script>
+    const images = [
+        'Art 1.jpg', 'art 2.jpg', 'art 3.jpg', 'art 4.jpg',
+        'Banner 1.jpg', 'Banner 2.jpg', 'Banner 3.jpg', 'Banner 4.jpg',
+        'Banner 5.jpg', 'Banner 6.jpg', 'Banner 7.jpg', 'Banner 8.jpg',
+        'Banner 9.jpg', 'Banner 10.jpg', 'Banner 11.jpg'
+    ];
+
+    let currentIndex = 0;
+    const music = document.getElementById('bg-music');
+    const volSlider = document.getElementById('volume-control');
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    volSlider.addEventListener('input', (e) => {
+        music.volume = e.target.value;
+    });
+
+    function playBlip() {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(1000, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(400, audioCtx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.04 * music.volume, audioCtx.currentTime);
+        gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.08);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.08);
+    }
+
+    function initGalaxy() {
+        music.play();
+        document.getElementById('splash-screen').style.opacity = '0';
+        setTimeout(() => {
+            document.getElementById('splash-screen').style.display = 'none';
+            document.getElementById('alien-console').style.opacity = '1';
+        }, 800);
+    }
+
+    const leftStrip = document.getElementById('left-strip');
+    const rightStrip = document.getElementById('right-strip');
+
+    function populateStrips() {
+        const stripHTML = [...images, ...images, ...images].map(src => `<img src="${src}">`).join('');
+        leftStrip.innerHTML = stripHTML;
+        rightStrip.innerHTML = stripHTML;
+    }
+
+    function changeGFX(direction) {
+        currentIndex += direction;
+        if (currentIndex >= images.length) currentIndex = 0;
+        if (currentIndex < 0) currentIndex = images.length - 1;
+        
+        const display = document.getElementById('active-gfx');
+        display.style.opacity = '0';
+        
+        setTimeout(() => {
+            display.src = images[currentIndex];
+            display.style.opacity = '1';
+        }, 200);
+    }
+
+    populateStrips();
+</script>
+
+</body>
+</html>
